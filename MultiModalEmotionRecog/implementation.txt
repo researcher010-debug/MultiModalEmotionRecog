@@ -1,0 +1,95 @@
++-----------------------------------+
+| Multi Modal Sentiment Recognition |
++-----------------------------------+
+
+    1. Dataset
+        * https://affective-meld.github.io/
+    
+    2. Preprocessing
+        * Video
+            * Frame Extraction
+            * Noise Removal -> Wiener Filter
+            * Contrast Enhancement -> Dynamic Histogram Equalization
+            * Resizing -> (224, 224)
+            * Scaling -> Min Max Scaling
+
+        * Audio
+            * Noise Removal -> Stationary Wavelet Transform
+        
+        * Text
+            * Contraction Expansion
+            * Punctuation Removal
+            * Single Letter Words Removal
+            * Extra Spaces Removal
+            * Sentence Tokenize
+            * Stopwords Removal
+            * Word Tokenize
+            * To LowerCase
+
+    3. Feature Extraction
+        * Video
+            * ViT patch16
+        
+        * Audio
+            * LowLevel  - Mel Spectrogram (Mean & Standard Deviation)
+            * Spectral  - Zero Crossing Rate
+                          Spectral Centroid
+                          Spectral Bandwidth
+                          Spectral Rolloff
+
+        * Text
+            * BertModel
+        
+    4. Classification
+        * Multimodal Deep Neural Network (TensorFlow / Keras)
+
+        * Architecture
+            * Video Encoder
+                - Dense Layer
+                - Batch Normalization
+                - Residual MLP Block
+                - Dense Layer
+
+            * Audio Encoder
+                - Dense Layer
+                - Batch Normalization
+                - Squeeze-and-Excitation (SE) Block
+                - Dense Layer
+
+            * Text Encoder
+                - Dense Layer
+                - Multi-Head Self Attention
+                - Layer Normalization
+                - Dense Layer
+
+        * Multimodal Fusion
+            - Feature Concatenation
+            - Dense Layer
+            - Batch Normalization
+            - Dropout
+            - Dense Layer
+
+        * Output Layer
+            - Softmax Classifier (7 Classes)
+
+        * Training Configuration
+            - Optimizer : Adam
+            - Learning Rate : 0.012
+            - Loss Function : Sparse Categorical Crossentropy
+            - Epochs : 25
+            - Batch Size : 32
+    
+    5. Evaluation
+        * Confusion Matrix (Train, Test)
+        * Classification Metrics
+            - Accuracy
+            - Precision
+            - Recall
+            - F1-Score
+            - MCC
+        * ROC Curves (Train, Validation)
+        * Precision–Recall Curves (Train, Validation)
+        * Training Metrics
+            - Accuracy vs Epoch
+            - Loss vs Epoch
+        * Train vs Test Metric Comparison
